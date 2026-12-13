@@ -1,0 +1,156 @@
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("fonts/InterTight-Latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+:root {
+  --string-ink: #242424;
+  --string-body: #595959;
+  --string-purple: #333;
+  --string-orange: #333;
+  --string-soft: #f3f3f3;
+  --string-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --publication-font: "Inter Tight", var(--string-font);
+  --mono-font: "JetBrains Mono", ui-monospace, monospace;
+  --line: #dcdcdc;
+  --body: var(--string-body);
+  --accent: #4a7598;
+  --accent-border: #86a6bd;
+  --accent-soft: #eff5f9;
+  --accent-row: #f2f7fb;
+}
+
+body.multipage-layout {
+  font-family: var(--string-font);
+  font-feature-settings: "cv11", "ss01";
+  font-size: 17px;
+}
+.multipage-layout :is(h1, h2, h3), .home-heading .paper-title {
+  font-family: var(--publication-font);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.home-heading .paper-title { font-size: clamp(30px, 3.65vw, 52px); }
+.paper-title .title-name { color: #628caf; }
+.multipage-layout :is(.project-home, .lab-name) { color: var(--accent); }
+.stacked-heading p { max-width: 800px; }
+.method-article { text-align: left; }
+.method-article .stacked-heading p { max-width: none; }
+.method-article .paper-figure {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* The theme squares interface surfaces and keeps the circular geometry handles. */
+.multipage-layout :where(
+  button:not(.lab-keypoint), select, .header nav a, .resource-links a,
+  .resource-links span, .resource-links small, .stage-media, .view-label,
+  .paper-figure img, .real-demo-pair video, .lab-pane, .object-drawer,
+  .lab-loading, .lab-interaction-hint, .lab-format, .grasp-workbench,
+  .gradient-modes, .bibtex
+) { border-radius: 0 !important; }
+
+.header { border-bottom-color: var(--line); }
+.multipage-layout .header nav a:is(:hover, .active) { background: transparent; color: var(--ink); }
+.multipage-layout .header nav a.active { font-weight: 600; }
+.multipage-layout .header nav a.active::before { background: var(--accent); border-radius: 0; }
+.method-article a, .real-demo-results a, .page-pagination a, .footer-links a { color: var(--accent); }
+.multipage-layout :is(a, button, input):focus-visible { outline-color: var(--accent); }
+.page-pagination a:hover, .footer-links a:hover, .lab-name:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.page-pagination small, .home-affiliations, .home-author-roles,
+.home-flow .section-note, .paper-figure figcaption,
+.section-note, .stacked-heading p, .method-article p, .method-article ol.method-list,
+.method-article .method-figure + figcaption,
+.real-demo-pair figcaption, .grasp-method > p, .gradient-replay-controls,
+.gradient-embedding-detail, #gradient-recorded-loss {
+  color: var(--string-body);
+}
+.home-authors, .method-equation, .lab-zoo-heading, .grasp-method h3 { color: var(--ink); }
+.resource-links span[aria-disabled] {
+  background: #25455c;
+  color: #fff;
+  border-color: #25455c;
+}
+.resource-links small {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid rgb(255 255 255 / .35);
+  padding: 0 0 0 8px;
+}
+.view-label, .stage-arrow, .flow-controls button, .optimization-label,
+.home-loss > div, .home-loss output, .grasp-charts output { color: var(--string-body); }
+.flow-controls button:hover { background: var(--string-soft); color: var(--ink); }
+.capture-media, .representation-media { border: 1px solid var(--line); }
+.optimization-media, .object-drawer, .lab-pane, .grasp-workbench,
+.lab-toolbar, .grasp-choices, .grasp-charts { border-color: var(--line); }
+.real-demo-pair video { background: #181818; }
+.bibtex { background: #f7f7f7; border-color: var(--line); }
+.bibtex pre { color: var(--ink); }
+.bibtex button { color: var(--string-body); border-color: var(--line); }
+
+.lab-format, .gradient-modes { background: var(--string-soft); }
+.lab-format button, .lab-families button, .grasp-choice-row button,
+.lab-view-actions button, .grasp-playback button, .gradient-replay-controls button,
+#lab-focus-list button, #lab-object-list span, #lab-pca-play { color: var(--string-body); }
+.lab-format button[aria-pressed=true], .gradient-modes button[aria-pressed=true],
+.lab-families button[aria-pressed=true] {
+  background: var(--accent-soft);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+.grasp-choice-row button[aria-pressed=true],
+#lab-focus-list button[aria-pressed=true], #lab-object-list button[aria-pressed=true] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+.lab-normal input { accent-color: var(--accent); }
+#grasp-timeline, #gradient-replay-time { accent-color: #555; }
+#lab-object-list { scrollbar-color: #aaa transparent; }
+.grasp-gradient .gradient-node > rect {
+  rx: 0;
+  ry: 0;
+  fill: #f7f7f7;
+  stroke: var(--line);
+}
+.gradient-node text { fill: var(--string-body); }
+
+.table-tabs { border-color: var(--line); }
+.table-tabs button, .table-subtabs button, #detailed-results .protocol { color: var(--string-body); }
+.table-tabs button[aria-selected=true] {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.table-subtabs button { border-color: var(--line); }
+.table-subtabs button[aria-selected=true] {
+  color: var(--ink);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+#detailed-results .table-scroll:focus-visible { outline-color: var(--accent); }
+#detailed-results caption { max-width: 92vw; }
+#detailed-results :is(th, td):not(:first-child) { text-align: right; }
+#detailed-results .highlight-row { background: var(--accent-row); color: var(--ink); }

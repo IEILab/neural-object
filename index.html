@@ -1,44 +1,384 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neural Object · IEI Lab</title>
-<style>
-body{margin:0;background:#f6f7fa;color:#121935;font:1rem system-ui;display:grid;place-items:center;min-height:100svh;text-align:center}
-svg{width:min(45vw,190px);color:#3655db}
-h1{font-size:clamp(2.5rem,9vw,6rem);letter-spacing:-.06em;margin:.2em 0}
-p{color:#53607b;margin:0 0 2.5rem}
-a{color:#294ac9;text-underline-offset:5px}
-</style>
-<main>
-<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" aria-hidden="true">
-<ellipse rx="84" ry="40" transform="rotate(0)"/>
-<ellipse rx="84" ry="40" transform="rotate(7.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(15)"/>
-<ellipse rx="84" ry="40" transform="rotate(22.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(30)"/>
-<ellipse rx="84" ry="40" transform="rotate(37.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(45)"/>
-<ellipse rx="84" ry="40" transform="rotate(52.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(60)"/>
-<ellipse rx="84" ry="40" transform="rotate(67.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(75)"/>
-<ellipse rx="84" ry="40" transform="rotate(82.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(90)"/>
-<ellipse rx="84" ry="40" transform="rotate(97.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(105)"/>
-<ellipse rx="84" ry="40" transform="rotate(112.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(120)"/>
-<ellipse rx="84" ry="40" transform="rotate(127.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(135)"/>
-<ellipse rx="84" ry="40" transform="rotate(142.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(150)"/>
-<ellipse rx="84" ry="40" transform="rotate(157.5)"/>
-<ellipse rx="84" ry="40" transform="rotate(165)"/>
-<ellipse rx="84" ry="40" transform="rotate(172.5)"/>
-</svg>
-<h1>Neural Object</h1>
-<p>Project details coming soon.</p>
-<a href="https://github.com/IEILab/neural-object">View on GitHub ↗</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WorldString is a unified keypoint-conditioned neural object representation for articulated, skinned, and soft objects. Once trained and frozen, its differentiable geometry drives dexterous grasp optimization and real-robot policy learning.">
+  <meta name="theme-color" content="#ffffff">
+  <title>WorldString: Differentiable Neural Objects from Geometry to Action</title>
+  <meta property="og:title" content="WorldString: Differentiable Neural Objects from Geometry to Action">
+  <meta property="og:description" content="One neural object representation for articulated, skinned, and soft objects — from sparse keypoints to occupancy, SDF, and normals, and from geometry to robot action.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maureenzou.github.io/agenticWR/">
+  <meta property="og:image" content="https://maureenzou.github.io/agenticWR/assets/paper/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorldString: Differentiable Neural Objects from Geometry to Action">
+  <meta name="twitter:image" content="https://maureenzou.github.io/agenticWR/assets/paper/og-image.jpg">
+  <link rel="canonical" href="https://maureenzou.github.io/agenticWR/">
+  <link rel="icon" href="assets/project-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/home/opening-white-still.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InterTight-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/palette/style-tokens.css">
+  <link rel="stylesheet" href="styles.css?v=inter-workflow-1">
+  <link rel="stylesheet" href="assets/story-layout.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="assets/refined-pages.css">
+  <link rel="stylesheet" href="assets/representation.css">
+  <link rel="stylesheet" href="assets/homepage.css?v=20261203-author-rows">
+  <script>if (!location.hash) history.scrollRestoration = 'manual';</script>
+  <script type="module" src="assets/opening-cover.js?v=opening-paper-hero-1"></script>
+  <script type="module" src="app.js?v=plush-handles"></script>
+  <script type="module" src="assets/homepage.js?v=inter-workflow-1"></script>
+  <link rel="stylesheet" href="assets/research-pages.css?v=compact-real-demos">
+  <link rel="stylesheet" href="assets/project-page.css?v=inter-workflow-1">
+  <link rel="stylesheet" href="assets/lab.css?v=20261208-pair-replay">
+  <link rel="stylesheet" href="assets/worldstring.css?v=inter-workflow-1">
+  <link rel="stylesheet" href="assets/research-theme.css?v=inter-workflow-1">
+</head>
+<body class="story-layout multipage-layout combined-project" data-page="overview">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="nav-wrap">
+    <a class="project-home" href="index.html" translate="no" aria-label="WorldString home">WorldString</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">＋</span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html" class="active" aria-current="page">Overview</a>
+      <a href="method.html">Method</a>
+      <a href="results.html">Results</a>
+    </nav>
+    <a class="lab-name" href="https://maureenzou.github.io/lab.html" translate="no">IEI Lab</a>
+  </div>
+</header>
+<main id="main">
+<section class="opening-stage" aria-labelledby="pipeline-title">
+  <div class="opening-cover">
+    <div class="opening-still" aria-hidden="true"><img src="assets/home/opening-white-still.jpg" width="704" height="512" fetchpriority="high" alt=""></div>
+    <div class="opening-media" aria-hidden="true">
+      <video class="opening-atlas" data-src="assets/home/opening-white-motion.mp4" preload="none" muted loop playsinline></video>
+      <div class="opening-grid"></div>
+      <div class="opening-format-keys"><span>Point Cloud</span><span>SDF</span></div>
+    </div>
+    <div class="home-heading">
+      <h1 id="pipeline-title" class="paper-title" translate="no"><span class="title-name">WorldString</span>: Differentiable Neural Objects<br> from Geometry to Action</h1>
+      <div class="home-credits notranslate" translate="no" aria-label="Authors and affiliations">
+        <div class="home-authors">
+          <div class="home-author-row">
+            <span>Shaoqiu Zhang<sup>1,*</sup></span>
+            <span>Kunqi Xu<sup>1,*</sup></span>
+            <span>Jingchen Nie<sup>1,*</sup></span>
+            <span>Tianshu Tang<sup>1</sup></span>
+            <span>Jiaxin Wu<sup>1</sup></span>
+            <span>Sirui Li<sup>1</sup></span>
+          </div>
+          <div class="home-author-row">
+            <span>Guangqi Jiang<sup>1</sup></span>
+            <span>Isabella Liu<sup>2</sup></span>
+            <span>Jianglong Ye<sup>2</sup></span>
+            <span>Sifei Liu<sup>3</sup></span>
+            <span>Ziwei Liu<sup>4</sup></span>
+            <span>Xueyan Zou<sup>1,*</sup></span>
+          </div>
+        </div>
+        <div class="home-affiliations">
+          <span><sup>1</sup> Tsinghua University</span>
+          <span><sup>2</sup> UC Sandiego</span>
+          <span><sup>3</sup> NVIDIA</span>
+          <span><sup>4</sup> Nanyang Technological University</span>
+        </div>
+        <div class="home-author-roles"><span>* Co-first authors</span></div>
+      </div>
+      <!-- Replace each <span aria-disabled> with <a href="..."> once the resource is public. -->
+      <ul class="resource-links" aria-label="Paper resources">
+        <li><span aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper <small>Coming soon</small></span></li>
+        <li><span aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>arXiv <small>Coming soon</small></span></li>
+        <li><span aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Code <small>Coming soon</small></span></li>
+        <li><span aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Video <small>Coming soon</small></span></li>
+      </ul>
+    </div>
+    <button class="opening-motion" type="button" hidden>Pause motion</button>
+  </div>
+</section>
+<section data-chapter="overview" id="pipeline" class="wrap home-hero" aria-label="WorldString workflow">
+    <figure class="home-flow" aria-label="WorldString workflow: from observed object states to a neural object, action optimization, and real-robot deployment">
+      <ol class="flow-grid">
+        <li class="flow-stage">
+          <h2>Observed object states</h2>
+          <div class="stage-media capture-media">
+            <div id="home-capture" class="hero-canvas" role="img" aria-label="Fifteen objects in a five-by-three grid, shown as RGB and rendered depth. WorldString learns from sparse 3D state assets or RGB-D/RGB video."></div>
+            <span class="view-label row-label">RGB</span><span class="view-label second-row-label">Depth</span>
+          </div>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="flow-stage">
+          <h2>WorldString neural objects</h2>
+          <div class="stage-media representation-media">
+            <div id="home-representations" class="hero-canvas" role="img" aria-label="The same fifteen objects as moving point clouds above and surfaces with normals below"></div>
+            <span class="view-label row-label">Point clouds</span><span class="view-label second-row-label">SDF / Normal</span>
+          </div>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="flow-stage">
+          <h2>Differentiable action optimization</h2>
+          <div class="stage-media optimization-media">
+            <video id="home-optimization-video" muted playsinline loop preload="none" data-poster="assets/home/xhand-optimization-poster.jpg" aria-label="MuJoCo replay of native XHand duck-grasp optimization, with model keypoints and actual gradient directions"><source src="assets/home/xhand-optimization.mp4" type="video/mp4"></video>
+            <svg id="home-keypoints" class="keypoint-overlay" viewBox="0 0 560 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><marker id="joint-gradient-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ed8652"/></marker></defs><g id="home-gradient-vectors" fill="none" stroke="#ed8652" stroke-width="2.5" marker-end="url(#joint-gradient-arrow)"></g><g id="home-keypoint-dots" fill="#bd8de0" stroke="#fff" stroke-width="1.1"></g></svg>
+            <div class="optimization-label" translate="no">−∂ℒ/∂K<sub>H</sub> → ΔK<sub>H</sub></div>
+            <div class="home-loss" aria-label="Actual loss evaluated along the recorded optimizer trajectory">
+              <div><span>Loss</span><output id="home-loss-value" translate="no">53.40</output></div>
+              <svg viewBox="0 0 220 54" role="img" aria-label="Recorded optimization loss"><path d="M3 8V49H216" fill="none" stroke="#ddd2e7"/><path id="home-loss-path" fill="none" stroke="#8654b1" stroke-width="2.3" stroke-linecap="round"/><circle id="home-loss-dot" r="3.5" fill="#f37950"/></svg>
+            </div>
+          </div>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="flow-stage">
+          <h2>Real-robot deployment</h2>
+          <div class="stage-media execution-media">
+            <video id="home-robot" muted playsinline loop preload="none" data-poster="assets/demos/execution/duck-execution-poster.png" aria-label="Recorded real XHand approaching, grasping and lifting a duck"><source src="assets/home/duck-real.mp4" type="video/mp4"></video>
+          </div>
+        </li>
+      </ol>
+      <div class="flow-controls" role="group" aria-label="Workflow playback">
+        <button id="flow-restart" type="button" aria-label="Replay the entire workflow" title="Replay"><span aria-hidden="true">↶</span></button>
+        <button id="flow-toggle" type="button" aria-pressed="false" aria-label="Pause the entire workflow" title="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="flow-toggle-icon" d="M5 3V13M11 3V13"/></svg></button>
+      </div>
+      <figcaption class="section-note" style="text-align:center">A single WorldString model learns geometry from sparse keypoints (3D state assets or RGB-D/RGB video). Its weights are then frozen, and task objectives optimize keypoints through the learned geometry.</figcaption>
+    </figure>
+  </section>
+
+<section id="representation" data-chapter="representation" class="project-chapter section wrap" aria-labelledby="objects-title">
+ <div class="stacked-heading"><h2 id="objects-title">Neural objects</h2><p>WorldString represents objects using sparse keypoints. Select an object and drag a keypoint to explore its point cloud, surface, and normals.</p></div>
+ <div id="object-lab" class="object-lab" data-preview>
+  <article class="lab-pane" aria-label="Interactive simulation workspace">
+   <div class="lab-viewport">
+    <div class="lab-live" inert>
+    <div class="lab-canvas" tabindex="-1" role="group" aria-label="Orbit, pan, and zoom the simulation; select an object to move its keypoints"></div>
+    <div class="lab-keypoints lab-object-handles"></div>
+    <div class="lab-keypoints lab-hand-handles hand-points"></div>
+    <p class="lab-interaction-hint" role="status" hidden></p>
+    <span class="lab-loading" role="status">Loading workspace…</span>
+    <div class="lab-view-controls">
+     <div class="lab-format" role="group" aria-label="All objects display mode">
+      <button type="button" data-workspace-mode="occupancy" aria-pressed="false" disabled>Occupancy</button>
+      <button type="button" data-workspace-mode="sdf" aria-pressed="true" disabled>SDF</button>
+     </div>
+     <div class="lab-view-actions">
+      <button type="button" id="lab-overview">Whole scene</button>
+      <button type="button" data-lab-play>Play</button>
+      <button type="button" data-lab-reset>Reset</button>
+     </div>
+    </div>
+    </div>
+    <button type="button" class="lab-guide" aria-label="Try the simulation. Select an object in the whole scene, then drag a highlighted keypoint.">
+     <span class="lab-guide-pointer" aria-hidden="true" hidden><svg viewBox="0 0 28 36" width="26" height="34"><path d="M2 2 25 18 14 20 9 32Z" fill="#253643" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+     <span class="lab-guide-prompt"><span class="lab-guide-click">Click to try</span><span class="lab-guide-tap">Tap to try</span></span>
+    </button>
+   </div>
+   <div class="lab-toolbar">
+    <div id="lab-focus-list" role="group" aria-label="Focus an object or hand"></div>
+    <div class="lab-display-controls">
+     <span id="lab-focus-name">Workspace</span>
+     <div class="lab-format" role="group" aria-label="Selected object display mode">
+      <button type="button" data-lab-mode="occupancy" aria-pressed="false" disabled>Occupancy</button>
+      <button type="button" data-lab-mode="sdf" aria-pressed="false" disabled>SDF</button>
+     </div>
+     <label class="lab-normal" hidden><input type="checkbox" disabled>Normal</label>
+    </div>
+   </div>
+  </article>
+  <aside class="object-drawer" aria-label="Object Zoo">
+   <h3 class="lab-zoo-heading">Object Zoo <small class="section-note" style="display:inline;font-weight:400">· 50 of 200 trained objects</small></h3>
+   <div class="lab-pca-player"><video id="lab-pca-image" data-src="assets/demos/video/cabinet.mp4" src="assets/demos/video/cabinet.mp4" poster="assets/demos/video/cabinet.jpg" muted loop playsinline preload="none" aria-label="Cabinet: projected PCA keypoints and reconstructed surface"></video><button type="button" id="lab-pca-play" aria-label="Pause PCA animation">Pause</button></div>
+   <div class="lab-families" role="group" aria-label="Object family"><button type="button" data-lab-family="all" aria-pressed="true">All 50</button><button type="button" data-lab-family="articulated" aria-pressed="false">Articulated 30</button><button type="button" data-lab-family="skinned" aria-pressed="false">Skinned 7</button><button type="button" data-lab-family="deformable" aria-pressed="false">Soft 13</button></div>
+   <div id="lab-object-list" role="group" aria-label="Choose a PCA animation"></div>
+  </aside>
+ </div>
+</section>
+
+<section data-chapter="action" id="optimization" class="project-chapter section wrap" aria-labelledby="optimization-title">
+ <div class="stacked-heading"><h2 id="optimization-title">Optimize a grasp through geometry</h2><p>Choose a hand and an object. Optimize the grasp, lift, and hold through two gentle shakes.</p></div>
+ <div class="grasp-layout" id="grasp-lab">
+  <div class="grasp-workbench">
+   <div class="grasp-choices"><div class="grasp-choice-row"><span>Object</span><div id="grasp-objects" role="group" aria-label="Optimization object"></div></div><div class="grasp-choice-row"><span>Hand</span><div id="grasp-hands" role="group" aria-label="Optimization hand model"></div></div></div>
+   <div class="grasp-viewport"><div id="grasp-canvas" aria-label="Native single-arm MuJoCo grasp, lift, and shake replay"></div><div id="grasp-handles" class="lab-keypoints hand-points"></div><div class="grasp-scene-heading"><strong id="grasp-scene-title">XHand · Cup</strong><span id="grasp-iteration">Iteration 0</span></div><span id="grasp-loading" class="lab-loading" role="status">Loading hand…</span><input id="grasp-timeline" type="range" min="0" max="8" step="0.02" value="0" aria-label="Grasp replay time"><div class="grasp-playback"><button type="button" id="grasp-restart" aria-label="Restart grasp replay">Restart</button><button type="button" id="grasp-play">Pause</button></div></div>
+   <div class="grasp-charts"><div><h4>Finger joint angles <span>degrees</span></h4><div class="grasp-joint-plot"><ul id="grasp-joint-legend" aria-label="Joint curve legend"></ul><svg id="grasp-joints" viewBox="0 0 260 148" aria-label="Named finger joint angles over time"></svg></div></div><div><h4>Grasp replay loss <output id="grasp-loss-value">0</output></h4><svg id="grasp-loss" viewBox="0 0 350 148" aria-label="Grasp replay loss with time and loss axes"></svg></div></div>
+  </div>
+  <aside class="grasp-method" id="gradient-flow">
+   <h3>From geometry to joint updates</h3>
+   <p>The heatmap shows the contact-loss gradient through frozen hand and object fields at the pose on the left. It holds the last pre-lift reading during the lift and shakes.</p>
+   <div class="gradient-replay-controls" aria-label="Synchronized field playback">
+    <div class="gradient-modes" role="group" aria-label="Embedding values"><button type="button" data-embedding-mode="delta" title="Embedding change since the previous frame" aria-pressed="false" disabled>ΔE</button><button type="button" data-embedding-mode="embedding" title="Keypoint embedding" aria-pressed="false" disabled>E</button><button type="button" data-embedding-mode="gradient" title="Contact-loss gradient at this pose" aria-pressed="true" disabled>∂L/∂E</button></div>
+    <button type="button" id="gradient-replay-toggle" aria-label="Pause synchronized grasp replay" disabled>Pause</button><output id="gradient-replay-step">Loading grasp…</output>
+   </div>
+   <svg class="grasp-gradient" viewBox="0 0 420 708" role="img" aria-label="Hand and object field gradients at the selected grasp pose.">
+    <defs>
+     <marker id="lab-flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a38ab5"/></marker>
+     <g id="gradient-snowflake" class="gradient-snowflake"><path d="M0-8V8M-7-4L7 4M-7 4L7-4M-3-6L0-3L3-6M-3 6L0 3L3 6M-7-1L-3.5-2L-4-5.5M7 1L3.5 2L4 5.5M-4 5.5L-3.5 2L-7 1M4-5.5L3.5-2L7-1"/></g>
+     <g id="gradient-native-hand"></g>
+     <g id="gradient-icon-duck">
+      <path class="gradient-duck-body" d="M7 48L2 37Q14 43 24 38Q31 34 40 36L43 26Q37 21 40 13Q43 3 54 3Q67 2 70 13Q73 23 64 29L62 38Q78 43 77 54Q74 72 53 75Q27 79 12 66Q5 59 7 48Z"/>
+      <path class="gradient-duck-beak" d="M69 16L81 20L69 25L64 22Z"/>
+      <path class="gradient-duck-wing" d="M21 49Q35 40 52 49Q48 63 31 62Q24 58 21 49Z"/>
+
+     </g>
+     <g id="gradient-icon-mug" fill="#87b6ce" stroke="#58849e" stroke-width="1.6">
+      <path d="M59 24h6c20-1 17 30-5 30h-5v-7h5c12 0 15-16 6-16h-7Z"/>
+      <path d="M10 21q25 10 50 0v32q0 15-25 15T10 53Z"/><ellipse cx="35" cy="21" rx="25" ry="7" fill="#cee1e9"/><path d="M15 21q20-6 40 0" fill="none"/>
+     </g>
+     <g id="gradient-icon-bottle" stroke="#4a867f" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M32 13h17v10q0 5 6 9t6 14v19q0 7-7 7H27q-7 0-7-7V46q0-10 6-14t6-9Z" fill="#86b8ab"/>
+      <path d="M31 7h19v9H31Z" fill="#548b80"/><path d="M27 43v15" fill="none" stroke="#cde2d8" stroke-width="3" stroke-linecap="round"/>
+     </g>
+     <g id="gradient-icon-dumbbell" transform="rotate(-20 41 42)" stroke-linejoin="round" stroke-width="1.7">
+      <path d="M14 38h54v8H14Z" fill="#878c97" stroke="#626977"/>
+      <g fill="#dca575" stroke="#ab7752"><rect x="7" y="24" width="9" height="36" rx="3"/><rect x="14" y="18" width="11" height="48" rx="3"/><rect x="56" y="18" width="11" height="48" rx="3"/><rect x="65" y="24" width="9" height="36" rx="3"/></g>
+     </g>
+     <g id="gradient-icon-apple" stroke-linejoin="round">
+      <path d="M42 24q-2-11 5-17" fill="none" stroke="#795541" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M41 24c15-8 29-1 29 17 0 17-11 30-21 30-4 0-6-2-9-2s-6 2-10 2c-11 0-21-15-21-31 0-15 14-25 32-16Z" fill="#d58176" stroke="#ab6056" stroke-width="1.6"/><path d="M20 37q2-6 8-7" fill="none" stroke="#edd0c3" stroke-width="3" stroke-linecap="round"/>
+     </g>
+
+    </defs>
+    <g class="gradient-node loss"><rect x="65" y="612" width="290" height="78" rx="12"/><text x="210" y="644">Grasp loss ℒ<tspan baseline-shift="sub" font-size="12">grasp</tspan></text><text class="gradient-loss-terms" x="210" y="669">Contact distance · Penetration</text></g>
+    <path class="gradient-wire" d="M210 611V585H103V563"/><path class="gradient-wire" d="M210 611V585H317V563"/>
+    <g class="gradient-node gradient-network" transform="translate(6 405)">
+     <rect width="191" height="150" rx="14"/>
+     <use href="#gradient-snowflake" x="17" y="18"/>
+     <text class="gradient-network-title" x="105" y="29">Hand network</text>
+     <use class="gradient-hand" href="#gradient-native-hand" transform="translate(13 48) scale(.54)" aria-hidden="true"/>
+     <g class="gradient-neural" transform="translate(108 57)" aria-hidden="true">
+      <g class="gradient-neural-edges gradient-neural-lower"><path d="M5 72L5 40M5 72L31 40M5 72L57 40M31 72L5 40M31 72L31 40M31 72L57 40M57 72L5 40M57 72L31 40M57 72L57 40"/></g>
+      <g class="gradient-neural-edges gradient-neural-upper"><path d="M5 40L5 8M5 40L31 8M5 40L57 8M31 40L5 8M31 40L31 8M31 40L57 8M57 40L5 8M57 40L31 8M57 40L57 8"/></g>
+      <g class="gradient-neural-layer gradient-neural-input"><circle cx="5" cy="72" r="5.5"/><circle cx="31" cy="72" r="5.5"/><circle cx="57" cy="72" r="5.5"/></g>
+      <g class="gradient-neural-layer gradient-neural-hidden"><circle cx="5" cy="40" r="5.5"/><circle cx="31" cy="40" r="5.5"/><circle cx="57" cy="40" r="5.5"/></g>
+      <g class="gradient-neural-layer gradient-neural-output"><circle cx="5" cy="8" r="5.5"/><circle cx="31" cy="8" r="5.5"/><circle cx="57" cy="8" r="5.5"/></g>
+     </g>
+    </g>
+    <g class="gradient-node gradient-network" transform="translate(223 405)">
+     <rect width="191" height="150" rx="14"/>
+     <use href="#gradient-snowflake" x="17" y="18"/>
+     <text class="gradient-network-title" x="105" y="29">Object network</text>
+     <g transform="translate(12 61)" aria-hidden="true">
+      <use id="gradient-object-icon"/>
+      <circle id="gradient-object-center" r="3.5" stroke="white" stroke-width="1"/>
+     </g>
+     <g class="gradient-neural" transform="translate(108 57)" aria-hidden="true">
+      <g class="gradient-neural-edges gradient-neural-lower"><path d="M5 72L5 40M5 72L31 40M5 72L57 40M31 72L5 40M31 72L31 40M31 72L57 40M57 72L5 40M57 72L31 40M57 72L57 40"/></g>
+      <g class="gradient-neural-edges gradient-neural-upper"><path d="M5 40L5 8M5 40L31 8M5 40L57 8M31 40L5 8M31 40L31 8M31 40L57 8M57 40L5 8M57 40L31 8M57 40L57 8"/></g>
+      <g class="gradient-neural-layer gradient-neural-input"><circle cx="5" cy="72" r="5.5"/><circle cx="31" cy="72" r="5.5"/><circle cx="57" cy="72" r="5.5"/></g>
+      <g class="gradient-neural-layer gradient-neural-hidden"><circle cx="5" cy="40" r="5.5"/><circle cx="31" cy="40" r="5.5"/><circle cx="57" cy="40" r="5.5"/></g>
+      <g class="gradient-neural-layer gradient-neural-output"><circle cx="5" cy="8" r="5.5"/><circle cx="31" cy="8" r="5.5"/><circle cx="57" cy="8" r="5.5"/></g>
+     </g>
+    </g>
+    <path class="gradient-wire" d="M103 404V378H210V357"/><path class="gradient-wire" d="M317 404V378H210V357"/>
+    <g class="gradient-node keypoints">
+     <rect x="6" y="104" width="408" height="245" rx="12"/>
+     <text x="210" y="129">Hand keypoints</text>
+     <g id="gradient-row-labels"></g>
+     <foreignObject x="48" y="158" width="148" height="144"><div xmlns="http://www.w3.org/1999/xhtml" class="gradient-heatmap-wrap"><canvas id="gradient-heatmap" width="256" height="180" role="img" aria-label="Recorded keypoint embedding heatmap"></canvas></div></foreignObject>
+     <use href="#gradient-native-hand" transform="translate(218 134) scale(1.17)" aria-hidden="true"/>
+     <text class="gradient-embedding-label" id="gradient-matrix-caption" x="122" y="320"></text>
+     <text class="gradient-embedding-label" id="gradient-hand-label" x="303" y="339"></text>
+     <foreignObject x="48" y="330" width="148" height="6"><div xmlns="http://www.w3.org/1999/xhtml" class="gradient-color-legend"></div></foreignObject>
+     <text class="gradient-range-label" id="gradient-range-low" x="45" y="336">−</text><text class="gradient-range-label" id="gradient-range-high" x="204" y="336">+</text>
+    </g>
+    <path class="gradient-wire" d="M210 103V70"/>
+    <g class="gradient-node joints"><rect x="90" y="11" width="240" height="50" rx="12"/><text x="210" y="42">Finger joint angles · q</text></g>
+   </svg>
+   <div class="gradient-replay-timeline"><input id="gradient-replay-time" type="range" min="0" max="8" step="0.02" value="0" aria-label="Synchronized grasp replay time" disabled><output id="gradient-recorded-loss" title="Bidirectional contact and penetration loss evaluated through the frozen fields at this replay pose">Loading field gradients…</output></div>
+   <output id="gradient-embedding-detail" class="gradient-embedding-detail">Each row corresponds to one native keypoint</output>
+  </aside>
+ </div>
+</section>
+
+<section data-chapter="rgb-to-geometry" class="project-chapter section wrap" id="rgb-to-geometry" aria-labelledby="fig-rgb">
+ <div class="stacked-heading">
+  <h2 id="fig-rgb">Real-to-Sim-to-Real Pipeline: from RGB video to neural geometry</h2>
+ </div>
+ <figure class="paper-figure">
+  <video src="assets/home/worldstring_real2sim_demo_v7.mp4" width="1920" height="1080" controls playsinline preload="metadata" aria-labelledby="fig-rgb"></video>
+ </figure>
+</section>
+
+<section data-chapter="real-robot" class="project-chapter section wrap" id="experiments" aria-labelledby="real-demo-title">
+ <div class="stacked-heading">
+  <h2 id="real-demo-title">From action to policy on a real robot</h2>
+  <p>The WorldString policy executes grasps on an xArm with an XHand. In-distribution (ID) placements are inside the training region, and out-of-distribution (OOD) placements are outside it.</p>
+ </div>
+ <div class="real-demo-grid">
+  <section class="real-demo-object" aria-labelledby="real-demo-apple">
+   <h3 id="real-demo-apple">Apple</h3>
+   <div class="real-demo-pair">
+    <figure>
+     <figcaption>ID</figcaption>
+     <video src="assets/real/execution-demo/web/apple-id.mp4" data-poster="assets/real/execution-demo/apple-id.jpg" width="720" height="1280" aria-label="In-distribution WorldString grasp of apple" loop muted playsinline controls preload="none"></video>
+    </figure>
+    <figure>
+     <figcaption>OOD</figcaption>
+     <video src="assets/real/execution-demo/web/apple-ood.mp4" data-poster="assets/real/execution-demo/apple-ood.jpg" width="720" height="1280" aria-label="Out-of-distribution WorldString grasp of apple" loop muted playsinline controls preload="none"></video>
+    </figure>
+   </div>
+  </section>
+  <section class="real-demo-object" aria-labelledby="real-demo-cup">
+   <h3 id="real-demo-cup">Cup</h3>
+   <div class="real-demo-pair">
+    <figure>
+     <figcaption>ID</figcaption>
+     <video src="assets/real/execution-demo/web/cup-id.mp4" data-poster="assets/real/execution-demo/cup-id.jpg" width="720" height="1280" aria-label="In-distribution WorldString grasp of cup" loop muted playsinline controls preload="none"></video>
+    </figure>
+    <figure>
+     <figcaption>OOD</figcaption>
+     <video src="assets/real/execution-demo/web/cup-ood.mp4" data-poster="assets/real/execution-demo/cup-ood.jpg" width="720" height="1280" aria-label="Out-of-distribution WorldString grasp of cup" loop muted playsinline controls preload="none"></video>
+    </figure>
+   </div>
+  </section>
+  <section class="real-demo-object" aria-labelledby="real-demo-duck">
+   <h3 id="real-demo-duck">Duck</h3>
+   <div class="real-demo-pair">
+    <figure>
+     <figcaption>ID</figcaption>
+     <video src="assets/real/execution-demo/web/duck-id.mp4" data-poster="assets/real/execution-demo/duck-id.jpg" width="720" height="1280" aria-label="In-distribution WorldString grasp of duck" loop muted playsinline controls preload="none"></video>
+    </figure>
+    <figure>
+     <figcaption>OOD</figcaption>
+     <video src="assets/real/execution-demo/web/duck-ood.mp4" data-poster="assets/real/execution-demo/duck-ood.jpg" width="720" height="1280" aria-label="Out-of-distribution WorldString grasp of duck" loop muted playsinline controls preload="none"></video>
+    </figure>
+   </div>
+  </section>
+  <section class="real-demo-object" aria-labelledby="real-demo-pig">
+   <h3 id="real-demo-pig">Piggy bank</h3>
+   <div class="real-demo-pair">
+    <figure>
+     <figcaption>ID</figcaption>
+     <video src="assets/real/execution-demo/web/pig-id.mp4" data-poster="assets/real/execution-demo/pig-id.jpg" width="720" height="1280" aria-label="In-distribution WorldString grasp of piggy bank" loop muted playsinline controls preload="none"></video>
+    </figure>
+    <figure>
+     <figcaption>OOD</figcaption>
+     <video src="assets/real/execution-demo/web/pig-ood.mp4" data-poster="assets/real/execution-demo/pig-ood.jpg" width="720" height="1280" aria-label="Out-of-distribution WorldString grasp of piggy bank" loop muted playsinline controls preload="none"></video>
+    </figure>
+   </div>
+  </section>
+ </div>
+ <p class="section-note real-demo-results"><a href="results.html#real-world-transfer">Full real-robot results</a></p>
+</section>
+<section id="citation" class="paper-block" aria-labelledby="citation-title">
+ <h2 id="citation-title">Citation</h2>
+ <div class="bibtex"><button type="button" data-copy-bibtex>Copy</button><pre id="bibtex-entry">@article{zhang2026worldstring,
+  title   = {WorldString: Differentiable Neural Objects from Geometry to Action},
+  author  = {Zhang, Shaoqiu and Xu, Kunqi and Nie, Jingchen and
+             Tang, Tianshu and Wu, Jiaxin and Li, Sirui and
+             Jiang, Guangqi and Liu, Isabella and Ye, Jianglong and
+             Liu, Sifei and Liu, Ziwei and Zou, Xueyan},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre></div>
+</section>
 </main>
+<nav class="page-pagination wrap" aria-label="Page navigation"><a class="next-page" href="method.html"><span><small>Next</small>Method</span><span aria-hidden="true">→</span></a></nav>
+
+<footer class="footer project-footer wrap"><div class="footer-content"><p>WorldString: Differentiable Neural Objects from Geometry to Action</p><div class="footer-links"><a href="method.html">Method</a><a href="results.html">Results</a><a href="#main">Back to top ↑</a></div></div></footer>
+<noscript><p class="noscript-note">Enable JavaScript for interactive geometry, animations, and result tables. The navigation links work without JavaScript.</p></noscript>
+</body>
 </html>

@@ -1,0 +1,79 @@
+{
+  "workflow_grid": {
+    "asset": "workflow-objects.json",
+    "source": "The RGB, depth, point, and normal views share the same 15 objects. Nine meshes reuse decimated WorldString surfaces from the local cover archives, alongside the six existing workflow objects. The added displays rotate these saved poses."
+  },
+  "opening_white_motion": {
+    "asset": "opening-white-motion.mp4",
+    "source": "The 50 objects and XHand source poses listed below are rendered on white, with a paired point cloud and surface view for each object. The camera finishes pulling back at 3.75 seconds, and the paired views continue moving for 3 seconds before the loop restarts."
+  },
+  "vivid_cover": {
+    "asset": "opening-vivid-50.mp4",
+    "opening_closeup": "Right XHand. Both views cycle through four learned SDF surfaces from the frozen normal_strong demonstration model, using a fixed camera. The surfaces were extracted at 0.45 mm in model coordinates for pig grasp02, duck grasp03, goblet grasp02, and apple grasp03.",
+    "opening_pairs": "The opening pairs 50 point clouds with their matching surface views at the same poses, scale, and camera angle. For the 12 objects with cached occupancy boundary points, the surface is meshed from those points. The other 38 point clouds are sampled by area from the retained surfaces, including the XHand learned SDF zero surfaces. The point clouds fold away before the data-sources scene.",
+    "data_sources": {
+      "real_to_sim": "Matched camera 2 RGB, estimated depth, and point cloud from the site's real-to-sim-to-real figure.",
+      "datasets_and_models": "Source photographs and native renders from the training-asset figure, as recorded in assets/zoo-thumbnails/sources.json. Examples are RBO pliers, a PartNet-Mobility lamp, a Franka Panda robot, a SMAL horse, a SMPL human, and a Deform360 sheep."
+    },
+    "reconstruction": "50 new studio-lit renders of retained WorldString inference geometry, including 13 soft objects reconstructed by extracting surfaces from archived held-out occupancy predictions. Each object uses a single camera fit across its pose sequence. The animation selects recorded poses without interpolating their surfaces.",
+    "display_processing": "Tiny disconnected fragments are culled, high-resolution meshes are decimated, and the surface is lit using its normals. The four pose atlases retain their existing display processing. The archived soft-object predictions are downsampled, lightly smoothed and surfaced for the cover.",
+    "tile_order": [
+      "cabinet", "smal_felidae", "043-dog", "faucet", "smpl_female", "095-watermelon", "microwave", "121-croissant-plush", "partnet_lamp_16208", "001-rope",
+      "smal_hippopotamidae", "009-yellow-cloth", "allegro_hand_v3", "164-sheep", "franka_panda", "045-cat", "smal_equidae", "010-orange-cloth", "partnet_oven_7187", "171-penguin",
+      "049-ball", "tripod", "xhand_right", "smal_canidae", "toilet", "081-stripe-rope", "clamp", "pliers", "096-octopus", "120-bread-plush",
+      "foldingrule", "163-bear", "globe", "smal_bovidae", "008-pink-cloth", "smpl_male", "011-green-cloth", "057-kitchen-sponge", "partnet_window_103051", "168-cat-big",
+      "aloha", "023-cleaning-cloth", "kinova_gen3", "125-rabbit", "cardboardbox", "100-puppet", "unitree_h1", "044-doll", "treasurebox", "partnet_refrigerator_10036"
+    ],
+    "fields_and_grasps": "Carried over from the workbench field renders and saved MuJoCo replays described below."
+  },
+  "cover": {
+    "asset": "zoo-collage.mp4",
+    "reconstruction": "The 50 clips in demos/catalog.json, with a close view of the same Allegro frames.",
+    "geometry": {
+      "source": "The Neural Objects workbench Human (SMPL), using the cached surface in lab/sdf/human.bin and the workbench's skinning animation.",
+      "occupancy": "The workbench's surface-sampled point display.",
+      "sdf": "The workbench's skinned SDF zero surface.",
+      "normal": "The workbench's surface-normal arrows on the same SDF surface."
+    },
+    "grasps": "Renders of the 15 saved MuJoCo replays in lab/grasp/catalog.json at twice the saved trajectory speed. All 15 finish their four-second playback before the camera pushes in on the last matrix frame. Allegro–Duck restarts at frame one when the close-up is in place."
+  },
+  "capture": {
+    "presentation": "Illustration of a six-object scene and three cameras. The depth view is computed from the same geometry in camera space, not a real sensor recording.",
+    "objects": [
+      "duck",
+      "mug",
+      "XHand",
+      "bottle",
+      "faucet",
+      "pliers"
+    ],
+    "geometry": "Native MuJoCo duck and XHand; original PartNet-Mobility 811 faucet and RBO pliers from the local reconstruction workbench; smooth procedural mug and bottle. Articulated motion follows source joint limits and FK."
+  },
+  "representation": {
+    "presentation": "Surface-sampled point clouds and mesh surface normals of the same objects. The XHand uses native mesh/link poses exported from the MuJoCo demo. These explanatory views are not claimed learned reconstruction outputs.",
+    "asset": "scene-meshes.json",
+    "articulated_asset": "articulated-meshes.json",
+    "label": "SDF / Normal; the lower row retains its surface-normal visualization."
+  },
+  "optimization": {
+    "asset": "xhand-optimization.mp4",
+    "source_host": "HAO-L40-2",
+    "source_run": "/workspace/worldstring-demos/duck-cup-optimization/online_grasp_comparison_demo/results/6b66822839a4477b8d8908ebcfaebdfd",
+    "method": "cached_fk432_restored_loose_v1",
+    "presentation": "MuJoCo renders the recorded reach and accepted WS optimizer states. No old procedural teaching hand is used.",
+    "native_joint_dofs": 12,
+    "keypoints": 18,
+    "gradient_arrows": "Actual frozen-objective negative joint gradient mapped through the XHand FK Jacobian, with a common per-frame display scale.",
+    "loss_curve": "Re-evaluated original objective, preserving recorded contact-activation state.",
+    "fps": 25,
+    "frames": 250,
+    "duration_seconds": 10,
+    "scope": "Optimizer replay; not a new MuJoCo dynamics, force-closure or collision-free grasp validation."
+  },
+  "execution": {
+    "asset": "duck-real.mp4",
+    "source": "supp/media/execution/ours-ood.mp4",
+    "presentation": "Recorded real XHand duck approach, grasp and lift; loop synchronized to the 10-second figure."
+  },
+  "generation": "No AI-generated imagery. First two panels are code-rendered illustrations; third is native MuJoCo rendering; fourth is the supplied hardware recording."
+}

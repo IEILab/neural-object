@@ -1,0 +1,133 @@
+---
+layout: null
+permalink: /method.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WorldString method: a keypoint-conditioned neural object representation that predicts occupancy, SDF, and normals, and is differentiated through for action optimization.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Method | WorldString</title>
+  <meta property="og:title" content="Method | WorldString">
+  <meta property="og:description" content="From sparse keypoints to occupancy, SDF, and normals, and from frozen geometry to dexterous grasps.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maureenzou.github.io/agenticWR/method.html">
+  <link rel="canonical" href="https://maureenzou.github.io/agenticWR/method.html">
+  <link rel="icon" href="assets/project-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InterTight-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/palette/style-tokens.css">
+  <link rel="stylesheet" href="styles.css?v=inter-workflow-1">
+  <link rel="stylesheet" href="assets/story-layout.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="assets/refined-pages.css">
+  <script type="module" src="app.js?v=20261127"></script>
+  <link rel="stylesheet" href="assets/research-pages.css?v=method-math-2">
+  <link rel="stylesheet" href="assets/project-page.css?v=inter-workflow-1">
+  <link rel="stylesheet" href="assets/worldstring.css?v=method-math-1">
+  <link rel="stylesheet" href="assets/research-theme.css?v=method-math-1">
+  <link rel="stylesheet" href="assets/vendor/katex-0.19.1/katex.min.css">
+  <script defer src="assets/vendor/katex-0.19.1/katex.min.js"></script>
+  <script defer src="assets/vendor/katex-0.19.1/auto-render.min.js"
+    onload="renderMathInElement(document.querySelector('.method-article'))"></script>
+</head>
+<body class="story-layout multipage-layout" data-page="method">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="nav-wrap">
+    <a class="project-home" href="index.html" translate="no" aria-label="WorldString home">WorldString</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">＋</span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="method.html" class="active" aria-current="page">Method</a>
+      <a href="results.html">Results</a>
+    </nav>
+    <a class="lab-name" href="https://maureenzou.github.io/lab.html" translate="no">IEI Lab</a>
+  </div>
+</header>
+<main id="main"><article class="method-article wrap">
+<header class="stacked-heading"><h1>Method</h1><p>WorldString learns the mapping from sparse keypoints to geometry. Once trained, the frozen model is differentiated with respect to its keypoints to optimize actions.</p></header>
+
+<section id="preliminaries"><h2>Preliminaries</h2>
+<p>We consider an object whose geometry varies with its state. The state is described by a sparse set of keypoints \(K = \{k_j\}_{j=1}^{N}\) with \(k_j \in \mathbb{R}^{3}\), typically 5 to 50 depending on the complexity of the shape. Keypoints may be (i) skeleton joints, (ii) surface points sampled once and tracked with fixed identity, or (iii) surface points without identity, ordered by their spatial coordinates. WorldString learns the mapping</p>
+<div class="method-equation">
+  \[ O_{\theta}\colon K \mapsto (\mathrm{occ},\, \mathrm{sdf},\, \mathrm{normal}) \tag{1} \]
+</div>
+<p>from keypoints to the object's geometry, represented as three fields over 3D space: occupancy \(p^{\mathrm{occ}}\), signed distance \(d\), and surface normal \(n\). We denote by \(O_{\mathcal{X}}\) the model trained on a set of objects \(\mathcal{X}\), by \(O_{\mathcal{X}}^{*}\) its frozen weights, and by \(\partial_{K} O_{\mathcal{X}}^{*}\) differentiating the frozen model with respect to its keypoints.</p>
+<figure class="paper-figure"><img class="method-figure" src="assets/paper/method-logic.jpg" width="2000" height="656" loading="lazy" decoding="async" alt="(a) Articulated, skinned, and soft objects share base state, degrees of freedom, and deformation logic; (b) shape attention, State, Object, and Voxel Transformers predict occupancy and SDF, with normals from SDF gradients.">
+<figcaption><b>Figure 2.</b> (a) Articulated, skinned, and soft objects share a common formulation of base state, degrees of freedom, and deformation logic. (b) Shape attention conditions canonical embeddings on a shape code, followed by State, Object, and Voxel Transformers that predict occupancy and SDF; normals are derived from SDF gradients.</figcaption></figure>
+</section>
+
+<section id="representation"><h2>Neural object representation</h2>
+<p>Modeling an actionable object requires three components: a <em>base state</em> that captures the object's canonical structure, a <em>state</em> that specifies its current configuration, and a <em>deformation logic</em> that maps the base state to the current geometry. WorldString learns the base state and the deformation logic from data, and takes the state, given by the keypoints \(K\), as input.</p>
+<p>The base state is a set of learnable canonical embeddings \(\omega_0 \in \mathbb{R}^{L \times D}\). The keypoints are positionally encoded and resampled into \(M\) state tokens \(T(K) \in \mathbb{R}^{M \times D}\). A State Transformer \(\Phi_s\) conditions the canonical embeddings on the state tokens through cross-attention, and an Object Transformer \(\Phi_o\) propagates this information across the object through self-attention:</p>
+<div class="method-equation">
+  \[
+  \begin{aligned}
+  Z_s &amp;= \Phi_s(\omega_0, T(K)), \\
+  Z_{\mathrm{obj}} &amp;= \Phi_o(Z_s).
+  \end{aligned}
+  \tag{2}
+  \]
+</div>
+<p>\(Z_{\mathrm{obj}}\) represents the object in its current state, while the deformation logic is stored implicitly in the weights of \(\Phi_s\) and \(\Phi_o\). The design is motivated by forward kinematics, linear blend skinning, and finite-element deformation, which all displace a point by a convex combination of keypoint-driven updates; cross-attention is a learned counterpart of this aggregation.</p>
+</section>
+
+<section id="decoding"><h2>Geometry decoding and training</h2>
+<p>At an arbitrary query point \(x \in \mathbb{R}^{3}\), a Voxel Transformer \(\Phi_v\) cross-attends the positionally encoded query \(\operatorname{Pos}(x)\) to \(Z_{\mathrm{obj}}\) and predicts occupancy and signed distance through two linear heads. The surface normal is the normalized spatial gradient of the signed distance:</p>
+<div class="method-equation">
+  \[ \bigl(p^{\mathrm{occ}}(x),\, d(x)\bigr) = \Phi_v\bigl(\operatorname{Pos}(x), Z_{\mathrm{obj}}\bigr) \tag{3} \]
+</div>
+<div class="method-equation">
+  \[ n(x) = \frac{\nabla_x d(x)}{\lVert \nabla_x d(x) \rVert} \tag{4} \]
+</div>
+<p>Training proceeds in three stages, each adding one output:</p>
+<ol class="method-list"><li><b>Occupancy training</b> with a class-balanced cross-entropy loss;</li><li><b>SDF post-training</b>, which adds the distance head and a Smooth-L1 loss on the signed distance;</li><li><b>Normal fine-tuning</b>, which supervises \(n(x)\) with ground-truth surface normals. This stage is necessary because accurate distance values do not imply accurate distance gradients.</li></ol>
+</section>
+
+<section id="shape-code"><h2>Shape-conditioned neural objects</h2>
+<p>Articulated, skinned, and soft objects share the same logic of base state, keypoints, and deformation, so different objects can be integrated into a single network. To distinguish them, the model takes a second input, a shape code \(z\):</p>
+<div class="method-equation">
+  \[ O_{\theta}(x;\, z, K) = \bigl(p^{\mathrm{occ}}(x),\, d(x),\, n(x)\bigr) \tag{5} \]
+</div>
+<p>The keypoints \(K\) specify the object's state and \(z\) specifies which object it is. For objects with parametric shape models such as SMPL or SMAL, we directly adopt their shape codes. For objects represented by sampled surface keypoints without kinematic annotations, we derive \(z\) from their motion across configurations: PCA over all training configurations gives the mean keypoints \(\bar{K}\) and a basis \(U\) of the few directions along which the keypoints move. The remaining directions, given by the complement projector \(Q = I - UU^{\top}\), describe the object's persistent structure. A shared encoder \(G_{\theta}\) maps them to the shape code:</p>
+<div class="method-equation">
+  \[ z = G_{\theta}(\bar{K}, Q) \tag{6} \]
+</div>
+<p>We train one shared model per object family (about 1.9M parameters; \(L = 1024\) canonical embeddings and \(M = 256\) state tokens of dimension \(D = 128\)).</p>
+</section>
+
+<section id="action"><h2>Differentiable action optimization</h2>
+<p>Training optimizes the model weights given the keypoints; action optimization reverses this. The trained weights are frozen and the keypoints are optimized for a task. For dexterous grasping we use two frozen models, \(O_{\mathrm{hand}}^{*}\) and \(O_{\mathrm{obj}}^{*}\), trained on the hand and the object, and differentiate them with respect to the hand keypoints. The object keypoints stay fixed and the hand keypoints \(K_H\) are optimized:</p>
+<div class="method-equation">
+  \[ \min_{K_H} \mathcal{L}_{\mathrm{grasp}}\bigl(K_H;\, O_{\mathrm{hand}}^{*},\, O_{\mathrm{obj}}^{*}\bigr) \tag{7} \]
+</div>
+<p>The objective encourages contact and penalizes penetration, using the signed distances \(d_{\mathrm{hand}}\) and \(d_{\mathrm{obj}}\) and the normals predicted by the two models. The hand model is queried at points \(y\) sampled on the object surface, and the object model at points \(p\) sampled on the hand surface, which move with \(K_H\). The gradient therefore reaches the hand keypoints through both models:</p>
+<div class="method-equation method-equation-wrap">
+  \[
+  \frac{\partial \mathcal{L}_{\mathrm{grasp}}}{\partial K_H}
+  = {\sum_y
+  \frac{\partial \mathcal{L}_{\mathrm{grasp}}}{\partial d_{\mathrm{hand}}(y)}
+  \cdot \frac{\partial d_{\mathrm{hand}}(y)}{\partial K_H}}
+  \allowbreak + \nobreak {\sum_p
+  \frac{\partial \mathcal{L}_{\mathrm{grasp}}}{\partial d_{\mathrm{obj}}(p)}
+  \cdot \frac{\partial d_{\mathrm{obj}}(p)}{\partial p}
+  \cdot \frac{\partial p}{\partial K_H}}.
+  \tag{8}
+  \]
+</div>
+<p>Repeating this update moves the hand from an initial pose to a grasp, and the resulting trajectories serve as demonstrations for policy learning.</p>
+<figure class="paper-figure"><img class="method-figure" src="assets/paper/method-pipeline.jpg" width="2000" height="730" loading="lazy" decoding="async" alt="XHand keypoints and duck object code feed frozen hand and duck neural objects; spatial queries decode near-contact geometry; contact-distance and penetration objectives send gradients back to the hand keypoints.">
+<figcaption><b>Figure 3.</b> Gradient propagation through frozen neural objects. The hand and target-object models provide SDF and surface-normal queries for grasping objectives. Gradients propagate through query coordinates and keypoint-dependent features to update the hand keypoints \(K_H\), while the target object's configuration remains fixed.</figcaption></figure>
+</section>
+</article></main>
+<nav class="page-pagination wrap" aria-label="Page navigation">
+  <a class="previous-page" href="index.html"><span aria-hidden="true">←</span><span><small>Previous</small>Overview</span></a>
+  <a class="next-page" href="results.html"><span><small>Next</small>Results</span><span aria-hidden="true">→</span></a>
+</nav>
+<footer class="footer project-footer wrap"><div class="footer-content"><p>WorldString: Differentiable Neural Objects from Geometry to Action</p><div class="footer-links"><a href="index.html">Overview</a><a href="results.html">Results</a><a href="#main">Back to top ↑</a></div></div></footer>
+<noscript><p class="noscript-note">Enable JavaScript for interactive geometry, animations, and result tables. The navigation links work without JavaScript.</p></noscript>
+</body>
+</html>

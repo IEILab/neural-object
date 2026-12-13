@@ -1,0 +1,40 @@
+/* WorldString release blocks: title, resource links, paper figures, BibTeX. */
+.home-heading .paper-title { font-size: clamp(32px, 3.7vw, 56px); line-height: 1.12; letter-spacing: -.04em; font-weight: 500; max-width: 1180px; margin: 0 auto; }
+.paper-title .title-name { color: var(--string-purple); }
+.paper-title .title-sub { display: block; font-size: .56em; letter-spacing: -.02em; color: var(--string-ink); margin-top: 10px; }
+
+.resource-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+.resource-links a, .resource-links span[aria-disabled] { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px 9px 15px; border-radius: 999px; font-size: 15px; line-height: 1; text-decoration: none; background: var(--string-ink); color: #fff; border: 1px solid var(--string-ink); transition: background .15s, color .15s; }
+.resource-links a:hover, .resource-links a:focus-visible { background: var(--string-purple); border-color: var(--string-purple); }
+.resource-links svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.resource-links span[aria-disabled] { background: #f4f0f7; color: #8d8297; border-color: #e5ddec; cursor: not-allowed; }
+.resource-links small { font-size: 11px; letter-spacing: .02em; padding: 3px 7px; border-radius: 999px; background: #fff; color: #9a8ba8; border: 1px solid #e5ddec; }
+
+.paper-block h2 { font-size: 30px; font-weight: 500; letter-spacing: -.03em; margin: 0 0 18px; text-align: center; }
+.paper-figure { margin: 34px 0 0; }
+.paper-figure img { display: block; width: 100%; height: auto; background: #fff; border-radius: 10px; }
+.paper-figure video { display: block; width: 100%; height: auto; }
+.paper-figure figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.65; color: #857a8f; }
+.paper-figure figcaption b { color: var(--string-ink); font-weight: 500; }
+
+.paper-block { max-width: 1120px; width: 88%; margin: 0 auto; padding: 56px 0 0; }
+.bibtex { position: relative; background: #faf8fc; border: 1px solid #ece5f2; border-radius: 12px; padding: 18px 20px; overflow-x: auto; }
+.bibtex pre { margin: 0; font: 13.5px/1.6 var(--mono-font, monospace); color: #4e3d5b; white-space: pre; }
+.bibtex button { position: absolute; top: 10px; right: 10px; font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 6px; border: 1px solid #e0d6e8; background: #fff; color: #7c6c8a; cursor: pointer; }
+
+.section-note { font-size: 13.5px; color: #998ea3; margin: 8px 0 0; }
+
+/* Method page */
+.method-article .method-lead { font-size: 18px; color: #6f6479; }
+.method-article ol.method-list { color: #796c83; font-size: 17px; line-height: 1.8; padding-left: 22px; }
+.method-article figure { margin: 22px 0 0; }
+
+@media (max-width: 520px) {
+  .resource-links a, .resource-links span[aria-disabled] { font-size: 14px; padding: 8px 14px 8px 12px; }
+}
+@media (max-width: 520px) {
+  .paper-title br { display: none; }
+  .resource-links { display: grid; grid-template-columns: 1fr 1fr; max-width: 360px; margin-left: auto; margin-right: auto; }
+  .resource-links span[aria-disabled] { justify-content: center; padding-left: 8px; padding-right: 8px; gap: 6px; }
+  .resource-links small { padding: 2px 5px; font-size: 10px; }
+}

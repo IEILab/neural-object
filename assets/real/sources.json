@@ -1,0 +1,26 @@
+{
+  "execution-demo": {
+    "readme": "https://anonymous.4open.science/r/execution-demo/README.md",
+    "clips": {
+      "execution-demo/apple-id.mp4": "https://github.com/user-attachments/assets/20bccbf3-2780-4dc4-90f4-5363c700aafc",
+      "execution-demo/apple-ood.mp4": "https://github.com/user-attachments/assets/7711f41a-6204-4f63-b11f-ecafdff4e687",
+      "execution-demo/cup-id.mp4": "https://github.com/user-attachments/assets/b95314e8-e12e-44bb-872a-2e101862d13c",
+      "execution-demo/cup-ood.mp4": "https://github.com/user-attachments/assets/09c53568-efc9-48e9-9228-6dfe1292b14a",
+      "execution-demo/duck-id.mp4": "https://github.com/user-attachments/assets/d76b1004-8c12-4942-83c6-9c259acfc6b7",
+      "execution-demo/duck-ood.mp4": "https://github.com/user-attachments/assets/7ec58621-600b-410e-8760-045f092aeb93",
+      "execution-demo/pig-id.mp4": "https://github.com/user-attachments/assets/ebe767a8-d7b0-4e77-b7c4-422b4592a310",
+      "execution-demo/pig-ood.mp4": "https://github.com/user-attachments/assets/201dc4ce-8e1f-4191-a426-e82adb311750"
+    }
+  },
+  "clips": {
+    "ours-id": "supp/media/execution/ours-id.mp4",
+    "ours-ood": "supp/media/execution/ours-ood.mp4",
+    "mujoco-id": "supp/media/execution/mujoco-id.mp4",
+    "mujoco-ood": "supp/media/execution/mujoco-ood.mp4",
+    "pi05-id": "supp/media/execution/pi05-id.mp4",
+    "pi05-ood": "supp/media/execution/pi05-ood.mp4"
+  },
+  "missing": [],
+  "excluded": [],
+  "reason": "User requested Ours, MuJoCo and pi0.5 columns, each with the original ID and OOD duck recording."
+}
