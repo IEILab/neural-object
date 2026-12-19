@@ -87,6 +87,7 @@ body.multipage-layout {
   color: var(--string-body);
 }
 .home-authors, .method-equation, .lab-zoo-heading, .grasp-method h3 { color: var(--ink); }
+.resource-links a:any-link,
 .resource-links span[aria-disabled] {
   background: #25455c;
   color: #fff;
